@@ -152,3 +152,16 @@ export default function App() {
     </NavigationContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#f5f5f5', paddingVertical: 20 },
+  prompt: { fontSize: 18, marginBottom: 20, textAlign: 'center' },
+  buttonGroup: { marginBottom: 20, minHeight: 150 },
+  nextBtn: { marginTop: 10 },
+  scoreText: { textAlign: 'center', fontSize: 22, fontWeight: 'bold', marginBottom: 15 },
+  resultItem: { marginBottom: 20 },
+  resultPrompt: { fontWeight: 'bold', fontSize: 16, marginBottom: 5 },
+  choiceBase: { fontSize: 14, color: '#555' },
+  correctBold: { fontWeight: 'bold', color: 'green', fontSize: 14 },
+  incorrectStrike: { textDecorationLine: 'line-through', color: 'red', fontSize: 14 }
+});
