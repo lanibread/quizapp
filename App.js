@@ -27,13 +27,20 @@ const quizData = [
   }
 ];
 
+export const Question = ({ route, navigation }) => {
+  const { data, index, userAnswers = [] } = route.params;
+  const currentQuestion = data[index];
+  const [selectedIndexes, setSelectedIndexes] = useState([]);
 
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  const handleUpdateSelection = (selectedIndex) => {
+    if (currentQuestion.type === 'multiple-answer') {
+      const currentSet = [...selectedIndexes];
+      if (currentSet.includes(selectedIndex)) {
+        setSelectedIndexes(currentSet.filter(i => i !== selectedIndex));
+      } else {
+        setSelectedIndexes([...currentSet, selectedIndex].sort());
+      }
+    } else {
+      setSelectedIndexes([selectedIndex]);
+    }
+  };
