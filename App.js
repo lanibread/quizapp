@@ -44,3 +44,20 @@ export const Question = ({ route, navigation }) => {
       setSelectedIndexes([selectedIndex]);
     }
   };
+
+  const handleNext = () => {
+    // Determine if the answer is correct
+    let isCorrect = false;
+    if (currentQuestion.type === 'multiple-answer') {
+      isCorrect = JSON.stringify(selectedIndexes) === JSON.stringify(currentQuestion.correct);
+    } else {
+      isCorrect = selectedIndexes[0] === currentQuestion.correct;
+    }
+
+    const updatedAnswers = [...userAnswers, { 
+      question: currentQuestion.prompt, 
+      correct: isCorrect,
+      selected: selectedIndexes,
+      actualCorrect: currentQuestion.correct,
+      choices: currentQuestion.choices
+    }];
