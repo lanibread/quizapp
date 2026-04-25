@@ -137,3 +137,18 @@ export const Summary = ({ route }) => {
     </ScrollView>
   );
 };
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Question">
+        <Stack.Screen 
+          name="Question" 
+          component={Question} 
+          initialParams={{ data: quizData, index: 0 }}
+        />
+        <Stack.Screen name="Summary" component={Summary} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
