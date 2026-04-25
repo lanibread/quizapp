@@ -99,3 +99,41 @@ export const Question = ({ route, navigation }) => {
     </View>
   );
 };
+
+export const Summary = ({ route }) => {
+  const { results } = route.params;
+  const score = results.filter(r => r.correct).length;
+
+  return (
+    <ScrollView style={styles.container}>
+      <Card>
+        <Card.Title h4>Quiz Results</Card.Title>
+        <Text testID="total" style={styles.scoreText}>
+          Total Score: {score} / {results.length}
+        </Text>
+        <Card.Divider />
+        {results.map((res, i) => (
+          <View key={i} style={styles.resultItem}>
+            <Text style={styles.resultPrompt}>{res.question}</Text>
+            {res.choices.map((choice, idx) => {
+              const isSelected = res.selected.includes(idx);
+              const isCorrectChoice = Array.isArray(res.actualCorrect) 
+                ? res.actualCorrect.includes(idx) 
+                : res.actualCorrect === idx;
+
+              let textStyle = styles.choiceBase;
+              if (isSelected && isCorrectChoice) textStyle = styles.correctBold;
+              if (isSelected && !isCorrectChoice) textStyle = styles.incorrectStrike;
+
+              return (
+                <Text key={idx} style={textStyle}>
+                  - {choice} {isCorrectChoice ? "✓" : ""}
+                </Text>
+              );
+            })}
+          </View>
+        ))}
+      </Card>
+    </ScrollView>
+  );
+};
