@@ -61,3 +61,41 @@ export const Question = ({ route, navigation }) => {
       actualCorrect: currentQuestion.correct,
       choices: currentQuestion.choices
     }];
+
+    if (index < data.length - 1) {
+      navigation.push('Question', {
+        data,
+        index: index + 1,
+        userAnswers: updatedAnswers
+      });
+    } else {
+      navigation.navigate('Summary', { results: updatedAnswers });
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <Card>
+        <Card.Title>{`Question ${index + 1}`}</Card.Title>
+        <Card.Divider />
+        <Text style={styles.prompt}>{currentQuestion.prompt}</Text>
+        <ButtonGroup
+          testID="choices"
+          buttons={currentQuestion.choices}
+          selectMultiple={currentQuestion.type === 'multiple-answer'}
+          selectedIndexes={selectedIndexes}
+          onPress={handleUpdateSelection}
+          vertical
+          containerStyle={styles.buttonGroup}
+        />
+        <Button
+          testID="next-question"
+          title={index === data.length - 1 ? "Finish" : "Next Question"}
+          onPress={handleNext}
+          disabled={selectedIndexes.length === 0}
+          containerStyle={styles.nextBtn}
+        />
+      </Card>
+    </View>
+  );
+};
